@@ -1,57 +1,85 @@
 extern crate test;
 
-use std::collections::HashMap;
-
 const INPUT: &[u8] = include_bytes!("../inputs/day01.txt");
 
-const POWERS_OF_TEN: [i32; 6] = [1, 10, 100, 1000, 10000, 100000];
+const POWERS_OF_TEN: [usize; 6] = [1, 10, 100, 1000, 10000, 100000];
 
-fn i32_from_bytes(bytes: &[u8]) -> i32 {
+fn usize_from_bytes(bytes: &[u8]) -> usize {
     bytes.iter().rev().enumerate().fold(0, |acc, (ix, x)| {
-        acc + (x & 0x0f) as i32 * POWERS_OF_TEN[ix]
+        acc + (x & 0x0f) as usize * POWERS_OF_TEN[ix]
     })
 }
 
 pub fn part1(input: &[u8]) -> usize {
-    let mut hist = HashMap::<i32, usize>::new();
-
-    input
+    let mut nums = input
         .split(|c| *c == b'\n')
-        .map(i32_from_bytes)
-        .for_each(|i| {
-            if let Some(c) = hist.get_mut(&i) {
-                *c += 1;
-            } else {
-                hist.insert(i, 1);
-            }
-        });
+        .map(|l| (usize_from_bytes(l), 1))
+        .collect::<Vec<(usize, usize)>>();
 
-    let mut sorted = hist.iter().map(|(&k, &v)| (v, k)).collect::<Vec<(usize, i32)>>();
+    nums.sort();
 
-    sorted.sort();
+    let mut i = 0_usize;
+    let mut j = 0_usize;
 
-    sorted.iter().rev().take(3).fold(1_i32, |acc, &(_, i)| acc * i) as usize
+    loop {
+        j += 1;
+
+        if j + 1 > nums.len() {
+            break;
+        }
+
+        let n_i = nums[i].0;
+        let n_j = nums[j].0;
+
+        if n_i == n_j {
+            nums[i].1 += 1;
+        } else {
+            i += 1;
+            nums[i].0 = n_j;
+        }
+    }
+
+    nums.resize(i+1, (0, 0));
+
+    nums.sort_by_key(|p| p.1);
+
+    nums.iter().rev().take(3).fold(1, |acc, &(n, _)| acc * n)
 }
 
 pub fn part2(input: &[u8]) -> usize {
-    let mut hist = HashMap::<i32, usize>::new();
-
-    input
+    let mut nums = input
         .split(|c| *c == b'\n')
-        .map(i32_from_bytes)
-        .for_each(|i| {
-            if let Some(c) = hist.get_mut(&i) {
-                *c += 1;
-            } else {
-                hist.insert(i, 1);
-            }
-        });
+        .map(|l| (usize_from_bytes(l), 1))
+        .collect::<Vec<(usize, usize)>>();
 
-    let mut sorted = hist.iter().map(|(&k, &v)| (v, k)).collect::<Vec<(usize, i32)>>();
+    nums.sort();
 
-    sorted.sort();
+    let mut i = 0_usize;
+    let mut j = 0_usize;
 
-    sorted.iter().take(3).fold(1_i32, |acc, &(_, i)| acc * i) as usize
+    loop {
+        j += 1;
+
+        if j + 1 > nums.len() {
+            break;
+        }
+
+        let n_i = nums[i].0;
+        let n_j = nums[j].0;
+
+        if n_i == n_j {
+            nums[i].1 += 1;
+        } else {
+            i += 1;
+            nums[i].0 = n_j;
+        }
+    }
+
+    nums.resize(i+1, (0, 0));
+
+    nums.sort_by_key(|p| p.1);
+
+    nums.iter().take(3).fold(1, |acc, &(n, _)| acc * n)
 }
 
 pub fn main() {
