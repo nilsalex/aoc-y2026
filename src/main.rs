@@ -7,6 +7,7 @@ mod day01_ai;
 mod day02;
 mod day02_ai;
 mod day03;
+mod day03_ai;
 
 pub fn main() {
     if let Some(day) = env::args().nth(1) {
@@ -15,7 +16,8 @@ pub fn main() {
             "01-ai" => day01_ai::main(),
             "02" | "02-handwritten" => day02::main(),
             "02-ai" => day02_ai::main(),
-            "03" => day03::main(),
+            "03" | "03-handwritten" => day03::main(),
+            "03-ai" => day03_ai::main(),
             _ => {
                 panic!("invalid argument for \"day\": {}", day)
             }
