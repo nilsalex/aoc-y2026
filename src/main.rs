@@ -4,6 +4,7 @@ use std::env;
 
 mod day01;
 mod day01_ai;
+mod day02;
 
 pub fn main() {
     if let Some(day) = env::args().nth(1) {
@@ -16,5 +17,6 @@ pub fn main() {
         }
     } else {
         day01::main();
+        day02::main();
     }
 }
