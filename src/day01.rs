@@ -39,7 +39,7 @@ pub fn part1(input: &[u8]) -> usize {
         }
     }
 
-    nums.resize(i+1, (0, 0));
+    nums.resize(i + 1, (0, 0));
 
     nums.sort_by_key(|p| p.1);
 
@@ -75,7 +75,7 @@ pub fn part2(input: &[u8]) -> usize {
         }
     }
 
-    nums.resize(i+1, (0, 0));
+    nums.resize(i + 1, (0, 0));
 
     nums.sort_by_key(|p| p.1);
 
