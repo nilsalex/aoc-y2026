@@ -72,17 +72,18 @@ mod tests {
     use super::*;
     use test::Bencher;
 
-    const TEST_INPUT: &[u8] = include_bytes!("../test_inputs/day04.txt");
+    const TEST_INPUT_1: &[u8] = include_bytes!("../test_inputs/day04_1.txt");
+    const TEST_INPUT_2: &[u8] = include_bytes!("../test_inputs/day04_2.txt");
 
     #[test]
     fn test_part1() {
-        let input = TEST_INPUT.trim_ascii_end();
+        let input = TEST_INPUT_1.trim_ascii_end();
         assert_eq!(part1(input), 16);
     }
 
     #[test]
     fn test_part2() {
-        let input = TEST_INPUT.trim_ascii_end();
+        let input = TEST_INPUT_2.trim_ascii_end();
         assert_eq!(part2(input), 16);
     }
 
